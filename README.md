@@ -14,7 +14,6 @@ MSc, Novosibirsk State University (Faculty of Natural Sciences, 2026). ML experi
 - **Python:** NumPy, pandas, matplotlib, scikit-learn
 - **HPC:** cluster computing (PBS), conda environments, GPU model inference
 - **Data:** processing and cleaning, exploratory analysis, visualization, feature engineering
-- **Document processing:** data extraction from PDF (`pdfplumber`)
 - **Validation:** homology stratification (MMseqs2), data-leakage control, control experiments on shuffled labels
 - **Tools & databases:** Git, SQL, Linux
 - **Bioinformatics:** sequences, annotations, biological databases (UniProt, RefSeq, KEGG, ODB)
@@ -41,23 +40,23 @@ MSc, Novosibirsk State University (Faculty of Natural Sciences, 2026). ML experi
 ## Projects & experience
 
 ### Master's thesis: EC-number prediction for enzymes
-Pipeline: data collection from four sources, predictions from off-the-shelf models (ProteInfer, CLEAN), a verification filter based on operon context, and stratified quality evaluation.
+Pipeline: data collection and integration, predictions from off-the-shelf models (ProteInfer, CLEAN), a verification filter based on operon context, and stratified quality evaluation.
 - Macro-F1 **0.807 → 0.887**, accuracy 0.967 → 0.982; coverage drops from 0.879 to 0.716 because the filter rejects uncertain predictions
 - The largest gain is where the model is weakest: **+0.124 F1** on low-homology proteins
 - Validation: homology stratification (MMseqs2), per-sequence leakage exclusion, a reproducible pipeline
-- Data sources: ODB, RefSeq, UniProtKB, KEGG; PDF parsing (`pdfplumber`)
+- ETL pipeline in pandas ([preprocessing](https://github.com/Kain8800/prokaryotic-ec-operon-filter/tree/main/preprocessing)): parsing RefSeq GFF files, downloading UniProtKB records via the REST API, and merging three sources with losses counted at each step
 - Repository: [prokaryotic-ec-operon-filter](https://github.com/Kain8800/prokaryotic-ec-operon-filter)
 
 ### Spotify Churn Analysis: diagnosing the absence of signal in data
 Negative result: the data carries no signal for predicting churn.
-- ROC-AUC **0.50** across all models and preprocessing strategies; the tuned model loses to a constant predictor
+- Gradient boosting ROC-AUC **0.50** across all preprocessing strategies
 - Five control experiments confirm the result: a pipeline check on data with a known signal, comparing real labels against deliberately shuffled ones, an examination of what class balancing does, calibration of the mutual-information estimate, and a demonstration of overfitting
 - Practical takeaway: how to tell "the model is undertrained" from "there is no signal in the data" before spending time on tuning
 - Repository: [spotify-churn-analysis](https://github.com/Kain8800/spotify-churn-analysis)
 
 ### Navi: a Telegram bot for channel navigation
-- Post indexing, full-text search, and navigation through an inline interface
-- Asynchronous architecture (aiohttp, Telethon, asyncio) in webhook mode, running in production on Render
+- Sorting posts by hashtags and keywords, word search in post text, and navigation through inline buttons
+- Asynchronous bot (aiohttp, Telethon, asyncio) in webhook mode, deployed on Render
 - Repository: [Navi](https://github.com/Kain8800/Navi)
 
 ### Research Assistant | AI Centre, NSU
